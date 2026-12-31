@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工具盒子 · 社区 — 你的在线工具与效率社区</title>
+    <link rel="stylesheet" href="js/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tool.css">
+    <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="css/countdown.css">
+    <script>
+        try { var t = JSON.parse(localStorage.getItem('toolbox-theme'));
+              document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+    </script>
+    <script src="js/i18n.js"></script>
+    </head>
+<body class="home-page" data-community="1">
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" data-action="reset" title="回到首页">
+                <div class="logo-icon"><i class="fa-solid fa-toolbox"></i></div>
+                <div class="logo-text">工具<span>盒子</span></div>
+            </a>
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索工具，如「二维码」「JSON」「GitHub」..." autocomplete="off">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" data-theme-toggle title="切换主题"><i class="fa-solid fa-moon"></i></button>
+                <button class="icon-btn" data-action="favs" title="我的收藏"><i class="fa-regular fa-bookmark"></i></button>
+                <a class="icon-btn" href="ai-chat.html" title="AI 对话"><i class="fa-solid fa-robot"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="comm-wrap">
+        <!-- 跨年倒计时 · 置顶 -->
+        <a class="nye-home" id="nyeHome" href="countdown.html"></a>
+
+        <!-- 欢迎横幅 -->
+        <div class="comm-banner">
+            <div class="txt">
+                <h1 id="welcome">你好，工具达人 👋</h1>
+                <p id="bannerSub">欢迎回到工具盒子社区 · 51 个工具、常用站点与 AI 助手随时待命</p>
+            </div>
+            <a class="btn" href="ai-chat.html"><i class="fa-solid fa-robot"></i> 开始 AI 对话</a>
+            <a class="btn" href="sites.html"><i class="fa-solid fa-compass"></i> 网站导航</a>
+        </div>
+
+        <!-- 快捷卡片 -->
+        <div class="comm-quick" id="quickCards"></div>
+
+        <!-- 常用网站 -->
+        <div class="comm-sec-head"><h2><i class="fa-solid fa-compass" style="color:var(--accent)"></i> 常用网站</h2>
+            <span class="sub">点击即跳转</span><a class="more" href="sites.html">查看全部 ›</a></div>
+        <div class="site-grid" id="homeSites"></div>
+
+        <!-- 工具区 -->
+        <div class="comm-sec-head" id="tools"><h2><i class="fa-solid fa-border-all" style="color:var(--accent)"></i> 全部工具</h2>
+            <span class="sub" id="toolStat"></span></div>
+        <div class="categories-section" style="padding:0;max-width:none">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="cat-tab active" data-cat="all">全部 <span class="count" id="count-all"></span></button>
+            </div>
+        </div>
+        <main class="tools-section" id="toolsContainer" style="padding:20px 0 0;max-width:none"></main>
+        <div class="no-results" id="noResults">
+            <div class="icon"><i class="fa-regular fa-face-meh"></i></div>
+            <p>没有找到相关工具</p><div class="hint">试试其他关键词？</div>
+        </div>
+    </div>
+
+    <footer class="footer"><p>工具盒子 · 社区版 &copy; 2026 — 让效率成为习惯 · <a href="#" data-action="history">使用记录</a></p></footer>
+    <button class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="js/data.js"></script>
+    <script src="js/sites.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

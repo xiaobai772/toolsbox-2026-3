@@ -1,0 +1,127 @@
+/* ========== 跨年倒计时 · 置顶条 + 完整页 ========== */
+.nye-bar {
+    position: sticky; top: var(--header-height); z-index: 90;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 9px 20px; margin: 0;
+    background: linear-gradient(100deg, #2b1d4a 0%, #6d2f6a 45%, #b8474b 78%, #e8956e 100%);
+    color: #fff; border-bottom: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 4px 18px rgba(80,30,90,.22);
+    font-size: 12px;
+}
+.nye-bar::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: radial-gradient(circle at 12% 0%, rgba(255,214,120,.35), transparent 45%),
+                radial-gradient(circle at 88% 100%, rgba(255,255,255,.18), transparent 40%);
+}
+.nye-bar > * { position: relative; }
+.nye-bar-tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 100px;
+    background: #ffd76a; color: #4a2a10; font-weight: 800; font-size: 10px; letter-spacing: .03em;
+}
+.nye-bar-label { font-weight: 700; font-size: 13px; white-space: nowrap; }
+.nye-bar-sub { opacity: .78; font-size: 11px; white-space: nowrap; }
+.nye-bar-clock { display: flex; align-items: baseline; gap: 5px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.nye-bar-clock b {
+    font-size: 21px; font-weight: 800; line-height: 1; letter-spacing: .01em;
+    text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.nye-bar-clock i { font-style: normal; opacity: .8; font-size: 11px; margin-right: 4px; }
+.nye-bar-clock .sep { opacity: .55; font-weight: 400; }
+.nye-bar-more {
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    padding: 5px 11px; border-radius: 100px; border: 1px solid rgba(255,255,255,.4);
+    color: #fff; text-decoration: none; font-size: 11px; font-weight: 600;
+}
+.nye-bar-more:hover { background: rgba(255,255,255,.18); }
+.nye-bar.happy { background: linear-gradient(100deg, #b8474b, #e8956e 45%, #ffd76a 100%); }
+
+/* 完整页 */
+.nye-hero {
+    position: relative; overflow: hidden; border-radius: var(--radius-lg);
+    padding: 34px 26px 30px; text-align: center; color: #fff;
+    background: linear-gradient(135deg, #241640 0%, #6d2f6a 45%, #b8474b 78%, #e8956e 100%);
+    box-shadow: var(--shadow-md); margin-bottom: 18px;
+}
+.nye-hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background: radial-gradient(circle at 15% 10%, rgba(255,214,120,.4), transparent 42%),
+                radial-gradient(circle at 85% 90%, rgba(255,255,255,.2), transparent 40%);
+}
+.nye-hero > * { position: relative; z-index: 1; }
+.nye-hero .kicker { font-size: 12px; letter-spacing: .18em; opacity: .85; text-transform: uppercase; }
+.nye-hero h2 { font-size: 26px; font-weight: 800; margin: 8px 0 4px; }
+.nye-hero .target { font-size: 13px; opacity: .85; }
+.nye-big { display: flex; justify-content: center; gap: 12px; margin: 24px 0 12px; flex-wrap: wrap; }
+.nye-unit {
+    min-width: 88px; padding: 14px 10px; border-radius: var(--radius-md);
+    background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(6px);
+}
+.nye-unit b { display: block; font-size: 38px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.nye-unit span { display: block; font-size: 11px; opacity: .8; margin-top: 5px; letter-spacing: .08em; }
+.nye-hero .live { font-size: 12px; opacity: .9; font-variant-numeric: tabular-nums; }
+.nye-hero.happy h2 { animation: nyePop .7s ease infinite alternate; }
+@keyframes nyePop { from { transform: scale(1); } to { transform: scale(1.045); } }
+.nye-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.nye-confetti i {
+    position: absolute; top: -14px; width: 7px; height: 12px; border-radius: 2px; opacity: .9;
+    animation: nyeFall linear infinite;
+}
+@keyframes nyeFall { to { transform: translateY(420px) rotate(540deg); opacity: .2; } }
+
+.nye-progress { margin-top: 18px; }
+.nye-progress .track { height: 8px; border-radius: 100px; background: rgba(255,255,255,.22); overflow: hidden; }
+.nye-progress .track > div { height: 100%; border-radius: 100px; background: #ffd76a; transition: width .4s linear; }
+.nye-progress .lbl { display: flex; justify-content: space-between; font-size: 11px; opacity: .85; margin-top: 6px; }
+
+.nye-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.nye-fact {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.nye-fact label { display: block; font-size: 11px; color: var(--text-tertiary); margin-bottom: 5px; }
+.nye-fact b { font-size: 15px; font-variant-numeric: tabular-nums; word-break: break-all; }
+.nye-fact small { display: block; font-size: 10px; color: var(--text-tertiary); margin-top: 4px; line-height: 1.5; }
+
+@media (max-width: 768px) {
+    .nye-bar { padding: 8px 12px; gap: 7px; font-size: 11px; }
+    .nye-bar-sub { display: none; }
+    .nye-bar-label { font-size: 12px; }
+    .nye-bar-clock { margin-left: 0; width: 100%; justify-content: center; }
+    .nye-bar-clock b { font-size: 19px; }
+    .nye-bar-more { margin-left: auto; }
+    .nye-hero { padding: 26px 16px 24px; }
+    .nye-hero h2 { font-size: 21px; }
+    .nye-big { gap: 8px; margin: 20px 0 10px; }
+    .nye-unit { min-width: 0; flex: 1 1 20%; padding: 11px 4px; }
+    .nye-unit b { font-size: 26px; }
+    .nye-unit span { font-size: 10px; }
+}
+
+/* 首页置顶卡（欢迎横幅上方） */
+.nye-home {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 20px; margin-bottom: 16px; border-radius: var(--radius-lg);
+    background: linear-gradient(105deg, #2b1d4a 0%, #6d2f6a 45%, #b8474b 78%, #e8956e 100%);
+    color: #fff; text-decoration: none; box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255,255,255,.14); position: relative; overflow: hidden;
+}
+.nye-home::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background:radial-gradient(circle at 10% 0%, rgba(255,214,120,.4), transparent 45%); }
+.nye-home > * { position: relative; }
+.nye-home:hover { filter: brightness(1.07); }
+.nye-home .pin { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:100px;
+    background:#ffd76a; color:#4a2a10; font-size:10px; font-weight:800; white-space:nowrap; }
+.nye-home .tt { font-size:14px; font-weight:700; white-space:nowrap; }
+.nye-home .sub { font-size:11px; opacity:.82; white-space:nowrap; }
+.nye-home .num { margin-left:auto; display:flex; align-items:baseline; gap:4px; font-variant-numeric:tabular-nums; }
+.nye-home .num b { font-size:25px; font-weight:800; text-shadow:0 2px 8px rgba(0,0,0,.25); }
+.nye-home .num i { font-style:normal; font-size:11px; opacity:.8; margin-right:4px; }
+.nye-home .go { font-size:11px; font-weight:600; white-space:nowrap; opacity:.9; }
+@media (max-width: 768px) {
+    .nye-home { padding:12px 14px; gap:9px; }
+    .nye-home .sub { display:none; }
+    .nye-home .num { margin-left:0; width:100%; justify-content:center; }
+    .nye-home .num b { font-size:22px; }
+    .nye-home .go { margin-left:auto; }
+}
